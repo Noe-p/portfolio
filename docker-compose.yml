@@ -4,6 +4,8 @@ services:
   app:
     image: ${GHCR_REGISTRY}/${OWNER_LC}/portfolio:${SHA}
     restart: always
+    # Le VPS n'a que 2 Go : chaque app a son plafond pour ne pas affamer les autres.
+    mem_limit: 384m
     healthcheck:
       test: ['CMD', 'curl', '-f', 'http://localhost:3000/']
       interval: 30s
